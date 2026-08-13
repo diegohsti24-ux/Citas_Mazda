@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mazda Prepicking - Horarios</title>
+    <link rel="stylesheet" href="/css/estilo_pagA.css">
+</head>
+
+<body>
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="/img/videoplayback.mp4" type="video/mp4">
+    </video>
+    <div class="container">
+        <header>
+            <h1>MAZDA PREPICKING - CONTROL DE CITAS</h1>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="select-anio">Año:</label>
+                    <select id="select-anio"></select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="select-mes">Mes:</label>
+                    <select id="select-mes">
+                        <option value="0">Enero</option>
+                        <option value="1">Febrero</option>
+                        <option value="2">Marzo</option>
+                        <option value="3">Abril</option>
+                        <option value="4">Mayo</option>
+                        <option value="5">Junio</option>
+                        <option value="6">Julio</option>
+                        <option value="7">Agosto</option>
+                        <option value="8">Septiembre</option>
+                        <option value="9">Octubre</option>
+                        <option value="10">Noviembre</option>
+                        <option value="11">Diciembre</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="select-dia">Día disponible:</label>
+                    <select id="select-dia"></select>
+                </div>
+
+                <button id="btn-print" class="btn-secondary">🖨️ Imprimir / Descargar Día</button>
+                <button id="btn-excel" class="btn-excel">📊 Exportar Hoja de Cálculo</button>
+            </div>
+        </header>
+
+        <section class="extra-slot-section">
+            <h3>Generar Espacio Extra</h3>
+            <div class="extra-slot-form">
+                <input type="time" id="extra-time" min="06:00" max="21:00">
+                <button id="btn-add-extra" class="btn-primary">Añadir Horario</button>
+            </div>
+        </section>
+
+        <section id="stats-summary" class="stats-summary">
+            <div class="stats-header">
+                <h2>📊 Resumen del Día (<span id="stats-fecha-str">-</span>)</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-value" id="stat-total-citas">0</span>
+                    <span class="stat-label">Total Citas</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="stat-servicios">0</span>
+                    <span class="stat-label">Servicios</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="stat-revisiones">0</span>
+                    <span class="stat-label">Revisiones</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="stat-instalaciones">0</span>
+                    <span class="stat-label">Instalaciones</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="stat-siniestros">0</span>
+                    <span class="stat-label">Siniestros</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="stat-otros">0</span>
+                    <span class="stat-label">Otros</span>
+                </div>
+                <div class="stat-card confirmed-card">
+                    <span class="stat-value" id="stat-asistieron">0</span>
+                    <span class="stat-label">✅ Asistieron</span>
+                </div>
+                <div class="stat-card no-show-card">
+                    <span class="stat-value" id="stat-no-asistieron">0</span>
+                    <span class="stat-label">❌ No Asistieron</span>
+                </div>
+                <div class="stat-card pending-card">
+                    <span class="stat-value" id="stat-pendientes">0</span>
+                    <span class="stat-label">⏳ Pendientes</span>
+                </div>
+                <div class="stat-card reagendaron-card">
+                    <span class="stat-value" id="stat-reagendaron">0</span>
+                    <span class="stat-label">🔄 Reagendaron</span>
+                </div>
+                <div class="stat-card no-reagendaron-card">
+                    <span class="stat-value" id="stat-no-reagendaron">0</span>
+                    <span class="stat-label">No reagendaron</span>
+                </div>
+            </div>
+        </section>
+
+        <main class="schedule-timeline" id="schedule-container"></main>
+    </div>
+
+    <!-- Modal para seleccionar rango de exportación a Excel/CSV -->
+    <div id="modal-exportar-excel" class="modal-export-overlay" style="display: none;">
+        <div class="modal-export-card">
+            <div class="modal-export-header">
+                <h3>📊 Exportar Hoja de Cálculo</h3>
+                <button type="button" id="btn-close-export-modal" class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-export-body">
+                <p class="modal-export-subtitle">Selecciona el periodo que deseas exportar a Excel / CSV:</p>
+
+                <div class="export-options-grid">
+                    <button type="button" class="btn-export-option" data-tipo="dia">
+                        <div class="export-icon">📅</div>
+                        <div class="export-text">
+                            <strong>Exportar Citas por Día</strong>
+                            <span id="export-lbl-dia" class="export-period-lbl">Día seleccionado</span>
+                        </div>
+                    </button>
+
+                    <button type="button" class="btn-export-option" data-tipo="mes">
+                        <div class="export-icon">🗓️</div>
+                        <div class="export-text">
+                            <strong>Exportar Citas por Mes</strong>
+                            <span id="export-lbl-mes" class="export-period-lbl">Mes completo</span>
+                        </div>
+                    </button>
+
+                    <button type="button" class="btn-export-option" data-tipo="anio">
+                        <div class="export-icon">📆</div>
+                        <div class="export-text">
+                            <strong>Exportar Citas por Año</strong>
+                            <span id="export-lbl-anio" class="export-period-lbl">Año completo</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-export-footer">
+                <button type="button" id="btn-cancel-export" class="btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/prepick/prepicking.js"></script>
+    <script src="/js/interaccion.js"></script>
+</body>
+
+</html>

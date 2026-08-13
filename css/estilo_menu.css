@@ -1,0 +1,223 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navegación */
+.navbar {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+    padding: 10px 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%);
+    border-bottom: #b00000 5px solid;
+}
+
+.contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo img {
+    height: 70px; /* Ajusta según el tamaño de tu logo */
+}
+
+.menu-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+
+}
+
+.menu-links a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.75); /* Blanco ligeramente atenuado para un look más elegante */
+    font-family: 'Montserrat', sans-serif; /* Usamos la fuente premium */
+    font-weight: 500;
+    font-size: 18px;
+    letter-spacing: 2px;       /* Espaciado entre letras estilo marcas de autos de lujo */
+    text-transform: uppercase; /* Convierte el texto a mayúsculas automáticamente */
+    padding: 8px 16px;         /* Espacio alrededor del texto para que sea fácil dar clic */
+    position: relative;        /* Necesario para el truco de la línea animada abajo */
+    transition: color 0.3s ease;
+}
+
+.menu-links a:hover {
+    color: #e00000; /* Rojo característico de Mazda */
+}
+
+.menu-links a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px; /* Grosor de la línea */
+    bottom: 0;
+    left: 0;
+    background-color: rgb(255, 0, 0);
+    transform: scaleX(0); /* Inicialmente la escala es 0 (oculta) */
+    transform-origin: bottom center;
+    transition: transform 0.3s ease-in-out; /* Animación suave */
+}
+
+/* Cuando pasas el mouse, la línea se expande al 100% */
+.menu-links a:hover::after {
+    transform: scaleX(1);
+}
+
+/* Video de Fondo */
+.hero-video {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.hero-video video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+}
+
+/* CAPA OSCURA (OVERLAY CUBRIENDO EL VIDEO)*/
+.overlay {
+    position: absolute; /* Cambiado a absolute para encimarse sobre el video */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2; /* Se mantiene en la capa intermedia */
+    
+    /* Flexbox para centrar perfectamente el h1 en la pantalla */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Un degradado sutil en lugar de un color plano le da un look de cine */
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6));
+    padding: 20px;
+}
+
+/* TÍTULO PRINCIPAL  */
+.overlay h1 {
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3.5rem; /* Un poco más grande para que tenga impacto */
+    font-weight: 500;  /* Grosor intermedio, muy elegante */
+    text-transform: uppercase;
+    letter-spacing: 4px; /* Más espaciado entre letras para un look de alta gama */
+    text-align: center;
+    
+    /* Sombra de texto fina para despegar las letras blancas del fondo */
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    
+    /* Opcional: Un detalle de animación suave al cargar */
+    animation: fadeInTitle 1.2s ease-out;
+}
+
+/* Contenedor principal (Fondo oscuro semi-transparente para que resalte) */
+.overlay {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.6); /* Capa oscura de fondo */
+    padding: 40px;
+    border-radius: 8px;
+    font-family: 'Arial', sans-serif; /* Puedes cambiarla por la fuente de tu web */
+}
+
+/* Estilo del título */
+.overlay h1 {
+    color: #ffffff;
+    font-size: 2.5rem;
+    letter-spacing: 4px; /* Espaciado elegante entre letras */
+    margin-bottom: 30px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* El "Botón" Mejorado (Estilo Mazda Premium) */
+.btn-taller {
+    display: inline-block;
+    text-decoration: none;
+    color: #000000;
+    background-color: rgba(255, 255, 255, 0.03); /* Un fondo casi invisible para mejorar texturas */
+    border: 1px solid rgba(255, 255, 255, 0.4); /* Borde blanco sutil con transparencia */
+    padding: 14px 40px; /* Un poco más amplio para verse imponente */
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 3px; /* Más espacio entre letras, estilo premium */
+    text-transform: uppercase;
+    border-radius: 4px; /* Bordes suavemente suavizados, no completamente cuadrados */
+    overflow: hidden; /* Obligatorio para que el reflejo de luz no se salga del botón */
+    position: relative;
+    backdrop-filter: blur(4px); /* Difumina ligeramente lo que esté detrás del botón */
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transición más fluida y natural */
+    cursor: pointer;
+}
+
+/* Efecto de Reflejo de Luz (Brillo que cruza el botón) */
+.btn-taller::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.25),
+        transparent
+    );
+    transform: skewX(-25deg); /* Inclina el destello de luz */
+    transition: none;
+}
+
+/* Efecto Hover (Cuando pasas el mouse por encima) */
+.btn-taller:hover {
+    color: #ffffff;
+    /* Degradado que emula el icónico rojo metalizado de Mazda */
+    background: linear-gradient(135deg, #bd1b1b 0%, #700d0d 100%);
+    border-color: #bd1b1b;
+    box-shadow: 0 8px 25px rgba(189, 27, 27, 0.4); /* Sombra difuminada de alta gama */
+    transform: translateY(-3px); /* Sube ligeramente */
+}
+
+/* Animación del brillo al pasar el mouse */
+.btn-taller:hover::before {
+    left: 150%;
+    transition: all 0.7s ease-in-out; /* El destello cruza de izquierda a derecha */
+}
+
+/* Efecto Active (Cuando haces clic) */
+.btn-taller:active {
+    transform: translateY(-1px); /* Baja simulando la pulsación */
+    box-shadow: 0 4px 12px rgba(189, 27, 27, 0.3);
+}
+
+/* ANIMACIÓN DE ENTRADA */
+@keyframes fadeInTitle {
+    from {
+        opacity: 0;
+        transform: translateY(10px); /* Sube ligeramente */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

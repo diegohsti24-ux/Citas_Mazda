@@ -1,0 +1,145 @@
+/* RESETEO GENERAL Y CONFIGURACIÓN BASE */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  background-color: #0d0d0d;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* CONFIGURACIÓN DEL CONTENEDOR HERO (VIDEO DE FONDO)*/
+/* El contenedor padre que ocupa toda la pantalla */
+.hero-container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; /* Evita que el video se salga de la pantalla */
+}
+
+/* El video ahora sí tiene su clase correspondiente */
+.video-fondo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Mantiene la proporción del video sin deformarlo */
+  z-index: 1;        /* Capa del fondo */
+}
+
+/* La capa de oscuridad sobre el video */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
+  z-index: 2;        /* Capa intermedia */
+}
+
+/*TARJETA DEL FORMULARIO*/
+.registro-cliente {
+  position: relative; /* Obligatorio para activar el z-index */
+  z-index: 3;         /* Se posiciona al frente de todo (arriba del overlay) */
+  background-color: rgba(20, 20, 20, 0.9); /* Fondo gris oscuro premium con transparencia */
+  width: 100%;
+  max-width: 450px;   /* Ancho máximo ideal para el formulario */
+  padding: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Borde sutil */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);   /* Sombra para dar profundidad */
+}
+
+.registro-cliente h2 {
+  color: #ffffff;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 30px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 10px;
+}
+
+.registro-cliente form {
+  display: flex;
+  flex-direction: column; /* Acomoda los elementos uno abajo del otro */
+}
+
+/* Estilo para los textos superiores (Nombre, Email, etc) */
+.registro-cliente form label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  font-weight: 300;
+  margin-bottom: 6px;
+  text-align: left;
+}
+
+/* Estilo para las cajas de texto */
+.registro-cliente form input {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 12px 15px;
+  margin-bottom: 20px; /* Separación entre campos */
+  border-radius: 6px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+/* Efecto cuando el usuario da clic en una caja de texto */
+.registro-cliente form input:focus {
+  outline: none;
+  border-color: rgb(255, 0, 0); /* El borde se ilumina en verde neón */
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 8px rgba(127, 255, 0, 0.3);
+}
+
+/*  BOTONES*/
+.btn-registrar {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.btn-registrar:hover {
+  background-color: rgb(255, 0, 0);
+  color: #000000;
+  border-color: rgb(255, 0, 0);
+  box-shadow: 0 0 15px rgba(237, 3, 3, 0.4);
+}
+
+.btn-volver {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  font-weight: 300;
+  padding: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn-volver:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}

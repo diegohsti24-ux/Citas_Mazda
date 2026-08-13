@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mazda Prepicking - Menú Principal</title>
+    <link rel="stylesheet" href="/css/estilo_pagA.css">
+</head>
+
+<body>
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="/img/videoplayback.mp4" type="video/mp4">
+    </video>
+
+    <div id="main-menu" class="welcome-overlay">
+        <div class="menu-content">
+            <h2>BIENVENIDO A MAZDA PREPICKING</h2>
+            <p style="color: #aaaaaa; margin-top: -20px; margin-bottom: 30px; font-size: 1.1rem;">Selecciona el tipo de servicio que deseas agendar:</p>
+            <div class="menu-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); max-width: 600px; margin: 0 auto;">
+                <button class="menu-btn" onclick="selectModule('servicio')">
+                    <span style="font-size: 1.8rem; display: block; margin-bottom: 8px;">🛠️</span>
+                    Servicio y Mantenimiento
+                </button>
+                <button class="menu-btn" onclick="selectModule('revision')">
+                    <span style="font-size: 1.8rem; display: block; margin-bottom: 8px;">🔍</span>
+                    Revisión y Otros Servicios
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container hidden" id="app-container">
+        <header>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 10px;">
+                <h1 id="dynamic-title" style="margin: 0;">MAZDA PREPICKING - CONTROL DE CITAS</h1>
+                <button id="btn-volver-menu" class="btn-secondary" style="font-size: 0.9rem; padding: 8px 16px; border: 1px solid #bd1b1b; color: #ffffff; cursor: pointer; transition: all 0.3s ease;">⬅️ Cambiar Servicio / Menú</button>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="select-anio">Año:</label>
+                    <select id="select-anio"></select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="select-mes">Mes:</label>
+                    <select id="select-mes">
+                        <option value="0">Enero</option>
+                        <option value="1">Febrero</option>
+                        <option value="2">Marzo</option>
+                        <option value="3">Abril</option>
+                        <option value="4">Mayo</option>
+                        <option value="5">Junio</option>
+                        <option value="6">Julio</option>
+                        <option value="7">Agosto</option>
+                        <option value="8">Septiembre</option>
+                        <option value="9">Octubre</option>
+                        <option value="10">Noviembre</option>
+                        <option value="11">Diciembre</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="select-dia">Día disponible:</label>
+                    <select id="select-dia"></select>
+                </div>
+
+                <button id="btn-info-servicios" class="btn-primary"
+                    style="background: linear-gradient(135deg, #111111 0%, #333333 100%); border: 1px solid #bd1b1b; color: white;">
+                     Ver Precios y Detalles de Servicios
+                </button>
+            </div>
+        </header>
+
+        <main class="schedule-timeline" id="schedule-container"></main>
+    </div>
+
+    <!-- MODAL DE INFORMACIÓN Y PRECIOS DE SERVICIOS -->
+    <div id="modal-info-servicios" class="modal-overlay hidden">
+        <div class="services-modal-card">
+            <div class="services-modal-header">
+                <h3> PRECIOS DE MANTENIMIENTO MAZDA</h3>
+                <span id="btn-close-services-modal" class="modal-close-icon">&times;</span>
+            </div>
+            <div class="services-modal-body">
+                <div class="services-grid">
+
+                    <!-- PAQUETE 1: 10, 30, 50, 70, 90, 110 MIL KM -->
+                    <div class="service-package-card">
+                        <div class="package-header">
+                            <h4>Servicio 10, 30, 50, 70, 90, 110 mil KM</h4>
+                        </div>
+                        <div class="price-row">
+                            <div class="price-box">
+                                <span class="oil-type">Aceite Sintético</span>
+                                <span class="price-tag">$3,000</span>
+                            </div>
+                            <div class="price-box">
+                                <span class="oil-type">Aceite Semisintético</span>
+                                <span class="price-tag">$2,700</span>
+                            </div>
+                        </div>
+                        <div class="package-details">
+                            <h5>Incluye:</h5>
+                            <ul>
+                                <li>Aceite Sintético o Semisintético</li>
+                                <li>Filtro de aceite</li>
+                                <li>Revisión de 24 puntos de seguridad</li>
+                                <li>Revisión de la condición de batería</li>
+                                <li>Rotación y calibración de llantas</li>
+                                <li>Revisión de luces interiores y exteriores</li>
+                                <li>Rellenado de niveles</li>
+                                <li><span>Cortesía</span> Lavado de carrocería</li>
+                                <li><span>Cortesía</span> Aspirado</li>
+                                <li><span>Cortesía</span> Lavado de motor</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- PAQUETE 2: 20, 60, 100 MIL KM -->
+                    <div class="service-package-card">
+                        <div class="package-header">
+                            <h4>Servicio 20, 60, 100 mil KM</h4>
+                        </div>
+                        <div class="price-row">
+                            <div class="price-box">
+                                <span class="oil-type">Aceite Sintético</span>
+                                <span class="price-tag">$4,900</span>
+                            </div>
+                            <div class="price-box">
+                                <span class="oil-type">Aceite Semisintético</span>
+                                <span class="price-tag">$4,550</span>
+                            </div>
+                        </div>
+                        <div class="package-details">
+                            <h5>Incluye:</h5>
+                            <ul>
+                                <li>Aceite Sintético o Semisintético</li>
+                                <li>Filtro de aceite</li>
+                                <li>Filtro de aire del motor</li>
+                                <li>Filtro de aire de la cabina</li>
+                                <li>Revisión de 24 puntos de seguridad</li>
+                                <li>Revisión de la condición de batería</li>
+                                <li>Rotación y calibración de llantas</li>
+                                <li>Revisión de luces interiores y exteriores</li>
+                                <li>Rellenado de niveles</li>
+                                <li><span>Cortesía</span> Lavado de carrocería</li>
+                                <li><span>Cortesía</span> Aspirado</li>
+                                <li><span>Cortesía</span> Lavado de motor</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- PAQUETE 3: 40, 80, 120 MIL KM -->
+                    <div class="service-package-card">
+                        <div class="package-header">
+                            <h4>Servicio 40, 80, 120 mil KM</h4>
+                        </div>
+                        <div class="price-row">
+                            <div class="price-box">
+                                <span class="oil-type">Aceite Sintético</span>
+                                <span class="price-tag">$5,600</span>
+                            </div>
+                            <div class="price-box">
+                                <span class="oil-type">Aceite Semisintético</span>
+                                <span class="price-tag">$5,200</span>
+                            </div>
+                        </div>
+                        <div class="package-details">
+                            <h5>Incluye:</h5>
+                            <ul>
+                                <li>Aceite Sintético o Semisintético</li>
+                                <li>Filtro de aceite</li>
+                                <li>Filtro de aire del motor</li>
+                                <li>Filtro de aire de la cabina</li>
+                                <li>Cambio de líquido de frenos</li>
+                                <li>Revisión de 24 puntos de seguridad</li>
+                                <li>Revisión de la condición de batería</li>
+                                <li>Rotación y calibración de llantas</li>
+                                <li>Revisión de luces interiores y exteriores</li>
+                                <li>Rellenado de niveles</li>
+                                <li><span>Cortesía</span> Lavado de carrocería</li>
+                                <li><span>Cortesía</span> Aspirado</li>
+                                <li><span>Cortesía</span> Lavado de motor</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="services-modal-footer">
+                <button id="btn-close-services-modal-btn" class="btn-ticket-close">Entendido / Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-ticket" class="modal-overlay hidden">
+        <div class="ticket-card">
+            <div class="ticket-header">
+                <h3> MAZDA PREPICKING</h3>
+                <p>Comprobante de Cita Exitoso</p>
+            </div>
+            <div class="ticket-body">
+                <div class="ticket-row">
+                    <span>Cliente:</span>
+                    <strong id="ticket-nombre">-</strong>
+                </div>
+                <div class="ticket-row">
+                    <span>Teléfono:</span>
+                    <strong id="ticket-telefono">-</strong>
+                </div>
+                <div class="ticket-row">
+                    <span>Modelo:</span>
+                    <strong id="ticket-modelo">-</strong>
+                </div>
+                <div class="ticket-row">
+                    <span>Año Vehículo:</span>
+                    <strong id="ticket-anio-vehiculo">-</strong>
+                </div>
+                <div class="ticket-row">
+                    <span>Placa:</span>
+                    <strong id="ticket-placa">-</strong>
+                </div>
+                <div class="ticket-row">
+                    <span>Color:</span>
+                    <strong id="ticket-color">-</strong>
+                </div>
+                <div class="ticket-row">
+                    <span>Correo:</span>
+                    <strong id="ticket-correo">-</strong>
+                </div>
+                <div class="ticket-row">
+                    <span>No. Serie:</span>
+                    <strong id="ticket-serie">-</strong>
+                </div>
+                <div class="ticket-row">
+                    <span>Servicio:</span>
+                    <strong id="ticket-servicio">-</strong>
+                </div>
+                <div class="ticket-row">
+                    <span>Fecha:</span>
+                    <strong id="ticket-fecha">-</strong>
+                </div>
+                <div class="ticket-row">
+                    <span>Horario:</span>
+                    <strong id="ticket-hora">-</strong>
+                </div>
+                <div class="ticket-row" id="row-ticket-descripcion" style="display: none;">
+                    <span id="ticket-lbl-descripcion">Detalle / Motivo:</span>
+                    <strong id="ticket-descripcion" style="text-align: right; max-width: 60%; word-break: break-word;">-</strong>
+                </div>
+                <div class="ticket-row">
+                    <span>Folio Digital:</span>
+                    <strong id="ticket-folio" style="color: #d32f2f;">-</strong>
+                </div>
+                <p class="ticket-instruction">📸 Por favor, toma una captura de pantalla de este recuadro o descárgalo para tu control.</p>
+            </div>
+            <div class="ticket-footer" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                <button id="btn-print-ticket" class="btn-ticket-close" style="background-color: #1976d2; color: #ffffff; cursor: pointer;">🖨️ Imprimir / Descargar Ticket</button>
+                <button id="btn-close-ticket" class="btn-ticket-close">Entendido / Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE ALERTA DE REVISIONES SATURADAS (ESTILO COMPROBANTE/TICKET MAZDA) -->
+    <div id="modal-revisiones-saturadas" class="modal-overlay hidden">
+        <div class="ticket-card">
+            <div class="ticket-header">
+                <h3> MAZDA PREPICKING</h3>
+                <p>Aviso de Disponibilidad de Citas</p>
+            </div>
+            <div class="ticket-body">
+                <div class="ticket-row">
+                    <span>Servicio:</span>
+                    <strong>Revisión de Vehículo</strong>
+                </div>
+                <div class="ticket-row">
+                    <span>Estado:</span>
+                    <strong style="color: #d32f2f;">Cupo Lleno / Saturado</strong>
+                </div>
+                <p class="ticket-instruction">⚠️ Una disculpa, revisiones saturadas, seleccione otro día.</p>
+            </div>
+            <div class="ticket-footer">
+                <button id="btn-close-saturadas" class="btn-ticket-close">Entendido / Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/prepick/prepicking.js"></script>
+    <script src="/js/interaccion.js"></script>
+</body>
+
+</html>

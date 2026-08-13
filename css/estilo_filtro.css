@@ -1,0 +1,193 @@
+/* RESETEO GENERAL Y TIPOGRAFÍA*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif; /* Consistencia con tu pantalla de registro */
+}
+
+body {
+    background-color: #0d0d0d;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* CONTENEDOR PRINCIPAL (HERO) */
+.login-inicio {
+    /* Subimos la opacidad del linear-gradient a 0.5 para que la foto de fondo 
+       no compita visualmente con el texto del formulario */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)), 
+                      url('/img/img_filtro/2014\ mazda.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* TARJETA DE LOGIN (.INICIO)*/
+.inicio {
+    background-color: rgba(18, 18, 18, 0.85); /* Gris oscuro premium */
+    backdrop-filter: blur(8px);               /* Efecto de vidrio esmerilado sutil */
+    -webkit-backdrop-filter: blur(8px);
+    width: 100%;
+    max-width: 420px;                         /* Ancho máximo perfecto para login */
+    padding: 50px 40px;                       /* Ajuste de padding más equilibrado */
+    border-radius: 12px;
+    color: #ffffff;
+    text-align: center;
+    border: 1px solid rgba(226, 17, 17, 0.4);  /* Borde rojo Mazda sutil con transparencia */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);/* Sombra real para dar profundidad */
+}
+
+/* Título e indicaciones */
+.inicio h1 {
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.inicio p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+/* FORMULARIO E INPUTS*/
+.inicio form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.inicio form input {
+    background-color: rgba(255, 255, 255, 0.06); /* Fondo semi-transparente elegante */
+    color: #ffffff;                              /* Letra blanca para excelente lectura */
+    width: 100%;
+    padding: 14px 20px;                          /* Relleno homogéneo */
+    margin-bottom: 18px;                         /* Separación controlada */
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+/* Estilo para los placeholders */
+.inicio form input::placeholder {
+    color: rgba(255, 255, 255, 0.4);            /* Texto de sugerencia atenuado */
+}
+
+/* Efecto cuando das clic para escribir en el input */
+.inicio form input:focus {
+    outline: none;
+    border-color: #e21111;                       /* El borde se ilumina en rojo Mazda */
+    background-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 10px rgba(226, 17, 17, 0.2);
+}
+
+/* BOTÓN PRINCIPAL*/
+.inicio form button {
+    background-color: #e21111;                   /* Rojo Mazda original */
+    color: #ffffff;
+    width: 100%;                                 /* Que abarque todo el ancho del input */
+    border: none;
+    padding: 14px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Efecto Hover del Botón (Transición premium hacia rojo brillante) */
+.inicio form button:hover {
+    background-color: #ff1c1c; 
+    color: #ffffff;                              /* Mantenemos letras blancas para un look deportivo */
+    box-shadow: 0 0 20px rgba(255, 28, 28, 0.5); /* Resplandor rojo */
+}
+
+/* ENLACES SECUNDARIOS (REGISTRARSE / VOLVER) */
+.caja-opciones {
+    margin-top: 10px;
+}
+
+.caja-opciones a {
+    color: rgba(255, 255, 255, 0.5);            /* Enlace secundario discreto por defecto */
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 300;
+    transition: all 0.3s ease;
+}
+
+/* Al pasar el mouse por las opciones secundarias */
+.caja-opciones a:hover {
+    color: #e21111;                              /* Cambia a rojo Mazda */
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   NUEVOS ESTILOS PARA LA CUADRÍCULA DE CAMPOS (CONTROL DE CITAS)
+   ========================================================================== */
+.time-content {
+    display: none;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.02);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.time-content.active {
+    display: block;
+}
+
+.grid-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 5px;
+    font-weight: 400;
+}
+
+.form-group input, .form-group select {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    padding: 10px 12px;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: #e21111;
+    box-shadow: 0 0 8px rgba(226, 17, 17, 0.3);
+}
+
+.actions-panel {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+}
